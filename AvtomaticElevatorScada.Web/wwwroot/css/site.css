@@ -1,5 +1,7 @@
 html {
     font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
@@ -8,17 +10,16 @@ html {
     }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-    position: relative;
-    min-height: 100%;
-}
-
 body {
     margin-bottom: 60px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 .scheme {
@@ -72,3 +73,84 @@ body {
     .sensor.emergency-active .value {
         color: #721c24;
     }
+
+.scada-page {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.scada-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 1rem;
+    line-height: 1.1;
+}
+
+    .scada-clock b {
+        font-size: 1.3rem;
+        font-family: Consolas, monospace;
+    }
+
+    .scada-clock small {
+        color: #666;
+    }
+
+.cal {
+    border-collapse: collapse;
+    text-align: center;
+    background: #fff;
+}
+
+    .cal caption {
+        caption-side: top;
+        text-align: center;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .cal th,
+    .cal td {
+        width: 34px;
+        padding: 4px;
+        border: 1px solid #ddd;
+    }
+
+    .cal th {
+        color: #888;
+        font-weight: normal;
+    }
+
+    .cal .weekend {
+        color: #c0392b;
+    }
+
+    .cal .today {
+        background: #4a7a5a;
+        color: #fff;
+        font-weight: bold;
+    }
+
+@media (max-width: 768px) {
+    .scada-page {
+        flex-direction: column;
+    }
+
+    .scheme {
+        width: 100%;
+    }
+
+    .sensor {
+        font-size: 10px;
+        padding: 3px 5px;
+    }
+
+        .sensor .value {
+            font-size: 14px;
+        }
+
+    .scada-clock {
+        margin-right: 0;
+    }
+}
