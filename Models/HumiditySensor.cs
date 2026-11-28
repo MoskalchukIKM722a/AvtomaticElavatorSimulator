@@ -12,7 +12,7 @@ namespace Models
         }
         public override void ReadValue()
         {
-            Value = new Random().NextDouble() * 100;
+            Value = new Random().NextDouble() * 70;
             Console.WriteLine($" {Name} measured humidity : {Value}.");
         }
     }
