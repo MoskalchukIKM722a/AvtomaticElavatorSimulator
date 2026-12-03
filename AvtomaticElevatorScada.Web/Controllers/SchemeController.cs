@@ -1,9 +1,11 @@
 ﻿using AvtomaticElevatorScada.Web.Data;
 using AvtomaticElevatorScada.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace AvtomaticElevatorScada.Web.Controllers;
 
+[Authorize]
 public class SchemeController : Controller
 {
     private readonly LiveValuesCache _cache;
@@ -27,6 +29,8 @@ public class SchemeController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = "CanReadSavings")]
     public async Task<IActionResult> Save()
     {
         foreach (var sensor in _cache.GetAll())
