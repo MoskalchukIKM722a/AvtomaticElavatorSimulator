@@ -29,6 +29,7 @@ public class SchemeController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     [Authorize(Policy = "CanReadSavings")]
     public async Task<IActionResult> Save()
     {
