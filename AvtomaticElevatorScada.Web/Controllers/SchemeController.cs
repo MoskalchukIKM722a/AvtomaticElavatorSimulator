@@ -1,6 +1,7 @@
 ﻿using AvtomaticElevatorScada.Web.Data;
 using AvtomaticElevatorScada.Web.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 namespace AvtomaticElevatorScada.Web.Controllers;
 
 public class SchemeController : Controller
@@ -26,7 +27,7 @@ public class SchemeController : Controller
     }
 
     [HttpPost]
-    public IActionResult Save()
+    public async Task<IActionResult> Save()
     {
         foreach (var sensor in _cache.GetAll())
         {
@@ -39,13 +40,15 @@ public class SchemeController : Controller
             });
         }
 
-        _db.SaveChanges();
+        await _db.SaveChangesAsync();
 
         return RedirectToAction("History");
     }
 
-    public IActionResult History()
+    public async Task<IActionResult> History()
     {
-        return View(_db.SensorSamples.OrderByDescending(s => s.Id).Take(50).ToList());
+        var samples = await _db.SensorSamples.OrderByDescending(s => s.Id).Take(50).ToListAsync();
+
+        return View(samples);
     }
 }

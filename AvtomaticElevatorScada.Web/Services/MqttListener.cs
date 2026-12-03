@@ -20,7 +20,7 @@ namespace AvtomaticElevatorScada.Web.Services
         }
 
         protected override async Task ExecuteAsync(CancellationToken
-        stoppingToken)
+            stoppingToken)
         {
             MqttClientFactory factory = new MqttClientFactory();
             using IMqttClient client = factory.CreateMqttClient();
@@ -35,12 +35,12 @@ namespace AvtomaticElevatorScada.Web.Services
                 try
                 {
                     await client.ConnectAsync(options, stoppingToken);
-                    _logger.LogInformation("Підключено до MQTT-брокера");
+                    _logger.LogInformation("Підключено до MQTT - брокера");
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning("Брокер недоступний ({Message}), повтор через 5 с", ex.Message);
-
+                    _logger.LogWarning("Брокер недоступний ({Message}), повтор через 5 с",
+                   ex.Message);
                     await Task.Delay(5000, stoppingToken);
                 }
             }
@@ -53,6 +53,7 @@ namespace AvtomaticElevatorScada.Web.Services
             _config["Mqtt:TopicFilter"]);
             await Task.Delay(Timeout.Infinite, stoppingToken);
         }
+
         private Task OnMessageReceivedAsync(MqttApplicationMessageReceivedEventArgs e)
         {
             try
