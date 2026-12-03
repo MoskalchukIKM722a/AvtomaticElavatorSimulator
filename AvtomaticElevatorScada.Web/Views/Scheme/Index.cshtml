@@ -8,11 +8,12 @@
     int offset = ((int)first.DayOfWeek + 6) % 7; 
     int days = DateTime.DaysInMonth(today.Year, today.Month);
 }
+
 <h2>Мнемосхема елеватора</h2>
 <div class="scada-page">
 <div class="scheme">
         @foreach (SensorView s in Model)
-    {
+        {
         var x = (s.X / 1600.0 * 100).ToString(
             System.Globalization.CultureInfo.InvariantCulture);
 
@@ -21,11 +22,13 @@
 
         <div class="sensor"
              data-topic="@s.Topic"
+             data-max="@s.Max"
              style="left: calc(@(x)%); top: calc(@(y)%);">
             <div class="name">@s.Name</div>
             <div class="value">—</div>
         </div>
-    }
+        
+        }
 </div>
 <table class="cal">
 <caption>@uk.TextInfo.ToTitleCase(today.ToString("MMMM yyyy", uk))
@@ -50,6 +53,9 @@ if ((offset + d) % 7 == 0)
 </tr>
 </table>
 </div>
+<form method="post" asp-action="Save">
+    <button class="btn btn-success mt-2">Зберегти покази</button>
+</form>
 @section Scripts {
 <script src="~/js/scheme.js"></script>
 }

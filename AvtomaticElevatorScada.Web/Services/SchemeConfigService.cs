@@ -10,61 +10,61 @@ namespace AvtomaticElevatorScada.Web.Services
             {
                 Name = "Пожежа",
                 Topic = "elevator/1/sensors/emergency/fire",
-                X = 405, Y = 205
+                X = 405, Y = 205, Max = 1
             },
             new SensorView
             {
                 Name = "Перегрів двигуна",
                 Topic = "elevator/1/sensors/emergency/motor_overheat",
-                X = 405, Y = 275
+                X = 405, Y = 275, Max = 1
             },
             new SensorView
             {
                 Name = "Аварійна зупинка",
                 Topic = "elevator/1/sensors/emergency/stop",
-                X = 405, Y = 345
+                X = 405, Y = 345, Max = 1
             },
             new SensorView
             {
                 Name = "Температура зовні",
                 Topic = "elevator/1/sensors/outside/temperature",
-                X = 53, Y = 118
+                X = 53, Y = 118, Max = 40
             },
             new SensorView
             {
                 Name = "Вологість зовні",
                 Topic = "elevator/1/sensors/outside/humidity",
-                X = 53, Y = 185
+                X = 53, Y = 185, Max = 50
             },
             new SensorView
             {
                 Name = "Температура всередині",
                 Topic = "elevator/1/sensors/inside/temperature",
-                X = 1225, Y = 505
+                X = 1225, Y = 505, Max = 30
             },
             new SensorView
             {
                 Name = "Вологість всередині",
                 Topic = "elevator/1/sensors/inside/humidity",
-                X = 1225, Y = 570
+                X = 1225, Y = 570, Max = 50
             },
             new SensorView
             {
                 Name = "Рівень заповнення силосу",
                 Topic = "elevator/1/sensors/silos/level",
-                X = 703, Y = 400
+                X = 703, Y = 400, Max = 90
             },
             new SensorView
             {
                 Name = "Швидкість норії 1",
                 Topic = "elevator/1/sensors/noriy1/speed",
-                X = 665, Y = 133
+                X = 665, Y = 133, Max = 8
             },
             new SensorView
             {
                 Name = "Швидкість норії 2",
                 Topic = "elevator/1/sensors/noriy2/speed",
-                X = 1218, Y = 190
+                X = 1218, Y = 190,  Max = 8
             }
         };
 

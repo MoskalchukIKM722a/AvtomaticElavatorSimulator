@@ -14,7 +14,7 @@ function showReading(r) {
     ).forEach(el => {
         el.querySelector('.value').textContent =
             `${r.value} ${r.unit}`;
-
+        el.classList.toggle('alarm', r.value > Number(el.dataset.max));
         if (
             r.topic.includes('/emergency/fire') ||
             r.topic.includes('/emergency/motor_overheat') ||
