@@ -1,8 +1,12 @@
 ﻿using AvtomaticElevatorScada.Web.Data;
+using AvtomaticElevatorScada.Web.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AvtomaticElevatorScada.Web.Controllers
 {
+    [Authorize(Roles = AppRoles.Admin)]
+
     public class JournalController : Controller
     {
         private readonly ApplicationDbContext _db;
