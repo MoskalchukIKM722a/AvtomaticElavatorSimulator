@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 
-namespace ThermalStationScada.Web.Areas.Identity.Pages.Account
+namespace AvtomaticElevatorScada.Web.Areas.Identity.Pages.Account
 {
     public class LogoutModel : PageModel
     {

@@ -15,7 +15,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace GreenhouseScada.Web.Areas.Identity.Pages.Account
+namespace AvtomaticElevatorScada.Web.Areas.Identity.Pages.Account
 {
     public class LoginModel : PageModel
     {
