@@ -1,8 +1,8 @@
 ﻿namespace Models.Systems
 {
-    public class MuveSystem
+    public class MuveSystem : IActuator
     {
-        public bool IsOn { get; set; }
+        public bool IsOn { get; private set; }
 
         public void TurnOn()
         {
@@ -15,7 +15,5 @@
             IsOn = false;
             Console.WriteLine("Transport system is turned off.");
         }
-
-
     }
 }
