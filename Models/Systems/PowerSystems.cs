@@ -1,8 +1,8 @@
 ﻿namespace Models.Systems
 {
-    public class PowerSystems
+    public class PowerSystems : IActuator
     {
-        public bool IsOn { get; set; }
+        public bool IsOn { get; private set; }
 
         public void TurnOn()
         {

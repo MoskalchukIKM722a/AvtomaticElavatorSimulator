@@ -1,10 +1,8 @@
-﻿
-
-namespace Models.Systems
+﻿namespace Models.Systems
 {
-    public class VentilationSystem
+    public class VentilationSystem : IActuator
     {
-        public bool IsOn { get; set; }
+        public bool IsOn { get; private set; }
 
         public void TurnOn()
         {
