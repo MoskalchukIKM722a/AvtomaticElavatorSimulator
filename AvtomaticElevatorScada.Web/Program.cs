@@ -1,8 +1,11 @@
 using AvtomaticElevatorScada.Web.Data;
+using AvtomaticElevatorScada.Web.Notification;
+using AvtomaticElevatorScada.Web.Notifications;
 using AvtomaticElevatorScada.Web.Security;
 using AvtomaticElevatorScada.Web.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.CodeAnalysis.Emit;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -80,6 +83,18 @@ builder.Services.AddSingleton<LiveValuesCache>();
 builder.Services.AddSingleton<ActuatorStateCache>();
 builder.Services.AddSingleton<SchemeConfigService>();
 builder.Services.AddHostedService<MqttListener>();
+
+builder.Services.Configure<TelegramOptions>(
+    builder.Configuration.GetSection("Telegram"));
+
+
+builder.Services.AddHttpClient();
+
+builder.Services.AddSingleton<INotificationChannel, TelegramChannel>();
+builder.Services.AddSingleton<INotificationChannel, LogChannel>();
+
+builder.Services.AddSingleton<NotificationService>();
+builder.Services.AddSingleton<AlarmMonitor>();
 
 var app = builder.Build();
 

@@ -55,6 +55,12 @@
                                 <a class="nav-link text-dark" asp-controller="Settings"
                                    asp-action="Index">Settings</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="Notifications"
+                                   asp-action="Index">Notifications</a>
+                            </li>
+
                         }
                         @if (User.IsInRole(AppRoles.Admin))
                         {
@@ -93,7 +99,7 @@
 
                 <footer class="border-top footer text-muted">
                     <div class="container">
-                        &copy; 2026 - GreenhouseScada.Web - <a asp-area="" aspcontroller="Home" asp-action="Privacy">Privacy</a>
+                    &copy; 2026 - AvtomaticElevatorScada.Web - <a asp-area="" aspcontroller="Home" asp-action="Privacy">Privacy</a>
                     </div>
                 </footer>
                 <script src="~/lib/jquery/dist/jquery.min.js"></script>
