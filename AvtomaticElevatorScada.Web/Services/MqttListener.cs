@@ -14,6 +14,7 @@ namespace AvtomaticElevatorScada.Web.Services
         private readonly AlarmMonitor _alarms;
         private readonly IConfiguration _config;
         private readonly ILogger<MqttListener> _logger;
+        private IMqttClient? _client;
         public MqttListener(LiveValuesCache cache, ActuatorStateCache actuatorCache, AlarmMonitor alarms,  IConfiguration config,
         ILogger<MqttListener> logger)
         {
@@ -24,11 +25,33 @@ namespace AvtomaticElevatorScada.Web.Services
             _logger = logger;
         }
 
+        public async Task SendCommandAsync(string actuatorTopic, string command)
+        {
+            if (_client is null || !_client.IsConnected)
+            {
+                return;
+            }
+
+            // elevator/1/actuators/transport/state -> elevator/1/commands/transport
+            string[] parts = actuatorTopic.Split('/');
+            string topic = $"{parts[0]}/{parts[1]}/commands/{parts[3]}";
+
+            try
+            {
+                await _client.PublishStringAsync(topic, command);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning("Команду не надіслано: {Message}", ex.Message);
+            }
+        }
+
         protected override async Task ExecuteAsync(CancellationToken
         stoppingToken)
         {
             MqttClientFactory factory = new MqttClientFactory();
             using IMqttClient client = factory.CreateMqttClient();
+            _client = client;
             client.ApplicationMessageReceivedAsync += OnMessageReceivedAsync;
             MqttClientOptions options = new MqttClientOptionsBuilder()
             .WithTcpServer(_config["Mqtt:Host"],

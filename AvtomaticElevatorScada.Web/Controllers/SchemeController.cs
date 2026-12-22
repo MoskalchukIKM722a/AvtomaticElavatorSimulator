@@ -12,12 +12,14 @@ public class SchemeController : Controller
     private readonly ActuatorStateCache _actuatorCache;
     private readonly SchemeConfigService _scheme;
     private readonly ApplicationDbContext _db;
+    private readonly MqttListener _mqtt;
     public SchemeController(LiveValuesCache cache, ActuatorStateCache actuatorCache, SchemeConfigService
-    scheme, ApplicationDbContext db)
+    scheme, ApplicationDbContext db, MqttListener mqtt)
     {
         _cache = cache;
         _scheme = scheme;
         _db = db;
+        _mqtt = mqtt;
         _actuatorCache = actuatorCache;
     }
     public IActionResult Index()
@@ -51,6 +53,32 @@ public class SchemeController : Controller
         await _db.SaveChangesAsync();
 
         return RedirectToAction("History");
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Authorize(Policy = "CanReadSavings")]
+    public async Task<IActionResult> SetMode(string topic, string mode)
+    {
+        bool known = _scheme.GetActuators().Any(a => a.Topic == topic);
+
+        if (!known || (mode != "auto" && mode != "on" && mode != "off"))
+        {
+            return BadRequest();
+        }
+
+        if (mode == "auto")
+        {
+            _actuatorCache.SetAuto(topic);
+        }
+        else
+        {
+            _actuatorCache.SetManual(topic, mode == "on");
+        }
+
+        await _mqtt.SendCommandAsync(topic, mode);
+
+        return Ok();
     }
 
     [HttpGet]

@@ -116,9 +116,9 @@ public class Program
                 new VentilationSystem(),
                 humiditySensor,
                 "elevator/1/actuators/ventilation/state",
-                onLevel: 31,
-                offLevel: 30,
-                onWhenAbove: false)
+                onLevel: 12,
+                offLevel: 11,
+                onWhenAbove: true)
         ];
     }
 

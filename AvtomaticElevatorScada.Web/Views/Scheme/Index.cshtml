@@ -7,11 +7,13 @@
     DateTime first = new DateTime(today.Year, today.Month, 1);
     int offset = ((int)first.DayOfWeek + 6) % 7; 
     int days = DateTime.DaysInMonth(today.Year, today.Month);
+    bool canControl = User.IsInRole("Operator") || User.IsInRole("Technician") || User.IsInRole("Admin");
 }
 
 <h2>Мнемосхема елеватора</h2>
 <div class="scada-page">
     <div class="scheme">
+        @Html.AntiForgeryToken()
         @foreach (SensorView s in Model)
         {
             var x = (s.X / 1600.0 * 100).ToString(
@@ -29,6 +31,7 @@
             </div>
         }
 
+        
         @foreach (ActuatorView a in (IReadOnlyList<ActuatorView>)ViewBag.Actuators)
         {
             var x = (a.X / 1600.0 * 100).ToString(
@@ -37,10 +40,11 @@
             var y = (a.Y / 900.0 * 100).ToString(
                 System.Globalization.CultureInfo.InvariantCulture);
 
-            <div class="actuator off"
+            <div class="actuator off @(canControl ? "clickable" : "")"
                  data-topic="@a.Topic"
                  data-kind="@a.Kind"
-                 style="left: @(x)%; top: @(y)%;">
+                 style="left: @(x)%; top: @(y)%">
+
                 <span class="icon">
                     @(a.Kind == "transport" ? "⚙️" :
                       a.Kind == "power" ? "⚡" :
@@ -49,10 +53,54 @@
 
                 <div class="info">
                     <div class="name">@a.Name</div>
+
                     <div class="state">ВИМК</div>
+
+                    <div class="control-mode">
+                        АВТО · MQTT
+                    </div>
+
+                    <div class="command-status">
+                        Стан очікується
+                    </div>
                 </div>
+
+                @if (canControl)
+                {
+                    <div class="actuator-menu" hidden>
+                        <div class="menu-title">
+                            Керування механізмом
+                        </div>
+
+                        <button type="button" data-mode="auto">
+                            <span>🔄</span>
+                            <span>
+                                <b>Автоматичний режим</b>
+                                <small>Керування через симулятор MQTT</small>
+                            </span>
+                        </button>
+
+                        <button type="button" data-mode="on">
+                            <span>🟢</span>
+                            <span>
+                                <b>Ручне увімкнення</b>
+                                <small>Примусово увімкнути механізм</small>
+                            </span>
+                        </button>
+
+                        <button type="button" data-mode="off">
+                            <span>🔴</span>
+                            <span>
+                                <b>Ручне вимкнення</b>
+                                <small>Примусово вимкнути механізм</small>
+                            </span>
+                        </button>
+                    </div>
+                }
             </div>
         }
+
+
     </div>
 <table class="cal">
 <caption>@uk.TextInfo.ToTitleCase(today.ToString("MMMM yyyy", uk))

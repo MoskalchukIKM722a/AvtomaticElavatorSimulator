@@ -82,7 +82,8 @@ builder.Services.Configure<SecurityStampValidatorOptions>(options =>
 builder.Services.AddSingleton<LiveValuesCache>();
 builder.Services.AddSingleton<ActuatorStateCache>();
 builder.Services.AddSingleton<SchemeConfigService>();
-builder.Services.AddHostedService<MqttListener>();
+builder.Services.AddSingleton<MqttListener>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<MqttListener>());
 
 builder.Services.Configure<TelegramOptions>(
     builder.Configuration.GetSection("Telegram"));
